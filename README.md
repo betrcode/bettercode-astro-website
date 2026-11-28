@@ -1,14 +1,15 @@
 # bettercode.se
 
-The website of Better Code AB: a single page about Max Wenzin and the company, plus the
-articles from the old blog at their original addresses. Built with [Astro](https://astro.build)
+The website of Better Code AB: a single page about Max Wenzin and the company, in Swedish
+at `/` and English at `/en/`, plus the articles from the old blog (in English) at their original addresses. Built with [Astro](https://astro.build)
 as a fully static site and served by Cloudflare Workers (static assets only, no Worker code).
 
 | Where | What |
 |---|---|
 | `src/site.ts` | Company and contact facts, links, and the `searchIndexing` launch switch |
 | `src/brand.ts` | Palette, logo geometry and logo options |
-| `src/pages/index.astro` | The front page |
+| `src/views/Home.astro`, `src/views/home-copy.ts` | The front page and its text in Swedish (`/`) and English (`/en/`) |
+| `src/i18n.ts` | Languages, and the text of the layout and shared components |
 | `src/content/legacy/` | Old blog posts; the file name decides the URL (`/yyyy/mm/dd/slug.html`) |
 | `src/pages/archive/` | Archive index at `/archive/`, in the sitemap but not linked from the front page |
 | `src/components/` | Logo, the animated test-run figure, profile icons, the email link |
@@ -47,7 +48,7 @@ The old Jekyll site served articles at `/yyyy/mm/dd/slug.html`. To keep those UR
 
 - `build.format: 'preserve'` in `astro.config.mjs` writes `[slug].astro` pages as `slug.html`.
 - `html_handling: "none"` in `wrangler.jsonc` stops Cloudflare from redirecting `.html` URLs to
-  extensionless ones. In return, `/` and `/archive/` are mapped to their `index.html`
+  extensionless ones. In return, `/`, `/en/` and `/archive/` are mapped to their `index.html`
   in `public/_redirects`.
 - `test/legacy-urls.txt` lists every old article URL; `npm test` fails if one is missing.
 

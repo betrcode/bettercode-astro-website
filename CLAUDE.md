@@ -35,9 +35,11 @@ Tests in `test/site.test.mjs` read `dist/`, so a stale build gives stale results
 **Legacy URLs must stay exact** (`/yyyy/mm/dd/slug.html`, as Jekyll wrote them). Three settings work together; change none without the others:
 1. `build.format: 'preserve'` in `astro.config.mjs` makes `src/pages/[year]/[month]/[day]/[slug].astro` emit `slug.html`.
 2. `html_handling: "none"` in `wrangler.jsonc` stops Cloudflare redirecting `.html` to extensionless URLs.
-3. Because of (2), directory URLs don't resolve to `index.html` by themselves: `public/_redirects` maps `/` and `/archive/` with `200` rewrites. **A new page in a new folder needs a rewrite line there.** `_redirects` also holds 301s for old URLs without `.html` and for `/about/` and `/contact/`.
+3. Because of (2), directory URLs don't resolve to `index.html` by themselves: `public/_redirects` maps `/`, `/en/` and `/archive/` with `200` rewrites. **A new page in a new folder needs a rewrite line there.** `_redirects` also holds 301s for old URLs without `.html` and for `/about/` and `/contact/` (to the English front page).
 
 `test/legacy-urls.txt` is the list of old article URLs; tests fail if any is missing from `dist/`, the sitemap or `_redirects`.
+
+**Two languages:** Swedish at `/`, English at `/en/` (`src/i18n.ts`). `src/pages/index.astro` and `src/pages/en/index.astro` both render `src/views/Home.astro`; all front-page text is in `src/views/home-copy.ts`, where the Swedish object must have the English one's type, so a missing string fails `npm run check`. Layout and component strings are in `ui` in `src/i18n.ts`. `Base.astro` takes `lang` and, for pages with a counterpart, `translation` (adds hreflang links and the language switch). The archive and legacy articles are English only (`lang="en"`); the 404 page is Swedish with one English line. A test checks both front pages have the same sections.
 
 **Legacy articles** live in `src/content/legacy/<yyyy>-<mm>-<dd>-<slug>.md` (content collection in `src/content.config.ts`). The file name decides the URL (`src/lib/legacy.ts`). They are listed at `/archive/` and in `sitemap.xml` and `feed.xml`, but must **never be linked from the front page** (a test checks this).
 
@@ -66,4 +68,4 @@ Tests in `test/site.test.mjs` read `dist/`, so a stale build gives stale results
 
 ## Writing and design
 
-Copy follows `docs/writing-guide.md`: first person as Max, headings without full stops, no hype words, no client names, no relative times ("15 years ago"), and none of the machine-writing patterns it lists. Visual decisions follow `docs/design/design-guidelines.md`; update it in the same commit as any brand change. Describe Crisp correctly: Max is a consultant at Crisp and a co-owner, and Crisp has no employees.
+Copy follows `docs/writing-guide.md` (section 8 for Swedish): first person as Max, Swedish and English saying the same thing, headings without full stops, no hype words, no client names, no relative times ("15 years ago"), and none of the machine-writing patterns it lists. Visual decisions follow `docs/design/design-guidelines.md`; update it in the same commit as any brand change. Describe Crisp correctly: Max is a consultant at Crisp and a co-owner, and Crisp has no employees.

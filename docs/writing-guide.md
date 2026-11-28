@@ -27,7 +27,7 @@ Why no full stops: a full stop after every heading is a recent fashion in market
 - **Contractions are fine** ("I've", "don't", "it's"). They make the text sound spoken.
 - **Active voice.** "I built", not "was built".
 - **Numbers as digits** from 10 upwards, and for years, ages and versions everywhere.
-- **British or American spelling, but the same one throughout a page.** The website uses British spelling, apart from technical terms.
+- **British or American spelling, but the same one throughout a page.** The English website uses British spelling, apart from technical terms. Swedish has its own rules (section 8).
 
 ## 4. Things that make text sound machine-written
 
@@ -70,11 +70,74 @@ AI tools are fine for drafts. The text is still ours, so:
 4. Read it aloud. Anything you wouldn't say to a colleague goes.
 5. Run the checklist in section 4.
 
-## 8. Checklist
+## 8. Writing in Swedish
+
+The website is in Swedish at `/` and in English at `/en/`. Everything above holds for both languages. This section adds what is particular to Swedish.
+
+### Two versions, one message
+
+- **Both versions say the same thing.** Same facts, same sections, same order. Change both in the same commit.
+- **Neither is a translation of the other.** Each should read as if it had been written in that language first. Translate the meaning and the tone, not the words, and let sentences change shape when Swedish wants them to: "Better code, and the teams that write it" became "Bättre kod och teamen som skriver den", without the comma.
+- **The old blog stays in English.** The archive and the legacy articles are kept as they were published and are not translated.
+
+### Voice
+
+- **Jag, and du to the reader.** "Snabbast når du mig via e-post." Use *ni* only when addressing an organisation ("om ni behöver hjälp med arkitekturen"). Never *Ni* with a capital N.
+- **Standard written forms:** *mig, dig, de, dem*, not *mej, dej, dom*. The text should still sound spoken through short sentences and everyday words. Both *i dag* and *idag* are correct; the website uses *i dag*.
+- **Active voice over the -s passive.** "Jag bygger systemet", not "Systemet byggs". A string of -s passives is the surest sign of a text translated from English.
+
+### Words
+
+Swedish has its own hype words. They count as the ones in section 4.
+
+| Avoid | Why | Instead |
+|---|---|---|
+| *brinner för, passionerad* | Hype | Say what you do |
+| *skräddarsydda lösningar, helhetslösningar, spetskompetens, i framkant* | Consultant filler | The specific thing |
+| *leverera värde, skapa mervärde* | Says nothing | What actually gets better |
+| *på daglig basis, adressera ett problem, i slutändan, ta ägarskap* | Translated English | *varje dag, ta itu med, till sist, ta ansvar* |
+| *spännande, fantastisk, unik* | Superlatives | Let the reader decide |
+| *resa* (as in "vår digitala resa") | Hype | Leave it out |
+
+**English terms:** keep the names of tools and established practices (TypeScript, Kafka, SaaS, Scrum Master, release). Use the Swedish word where one is in everyday use among developers:
+
+| English | Swedish on the website |
+|---|---|
+| software engineer | systemutvecklare, utvecklare |
+| architect, architecture | arkitekt, arkitektur |
+| team lead | teamledare |
+| development manager | utvecklingschef |
+| product owner | produktägare |
+| consultant, assignment, client | konsult, uppdrag, kund |
+| co-owner | delägare |
+| event-driven | händelsedriven |
+| open source | öppen källkod |
+| email | e-post (the noun), mejla (the verb, sparingly) |
+
+### Spelling and typography
+
+- **Compounds are one word:** *systemutvecklare*, *konsultbolag*, never *system utvecklare*. With an abbreviation or a name, use a hyphen: *AI-agenter*, *IT-konsulter*, *SaaS-tjänst*, *Crisp-profil*.
+- **Sentence case comes naturally:** Swedish already capitalises only the first word and names. Days, months and languages take small letters (*mars*, *svenska*).
+- **Numbers:** a space between thousands and a decimal comma: "1 500", "3,5". Digits from 10 upwards, as in English.
+- **Dates:** "9 mars 2011", or ISO "2011-03-09". Never "3/9/2011".
+- **Quotation marks** are ”…”, the same mark at both ends.
+- **No dashes as glue**, as in English. The en dash (–) is only for ranges: "2009–2026".
+- **Abbreviations** follow Swedish usage: *Org.nr*, *t.ex.*, *bl.a.* But prefer writing them out in running text (*till exempel*).
+
+### Things that give away a translation
+
+- **English word order:** "I dag jag bygger…" instead of "I dag bygger jag…". Swedish puts the verb second.
+- **Possessives everywhere:** "Jag tar mina uppdrag genom mitt bolag" can usually lose one of them.
+- **"Det är X som Y"** in every other sentence ("Det är kvaliteten som avgör").
+- **Literal idioms:** *"i slutet av dagen"*, *"göra skillnad"*, *"ta det till nästa nivå"*.
+- **Commas copied from English** before *och* in a list, or around every subordinate clause.
+
+## 9. Checklist
 
 - [ ] Would Max say this out loud, in these words?
 - [ ] Headings: short, sentence case, no full stop, no question, no colon reveal.
 - [ ] No pattern from section 4 more than once on the page.
 - [ ] Every claim is true and specific; no client names; nothing that goes stale.
 - [ ] Links say where they go.
+- [ ] Swedish and English say the same thing, and each reads as if it were written in that language (section 8).
 - [ ] Spelling consistent; spaces right next to links and punctuation (`npm test` checks the website for words running into links).

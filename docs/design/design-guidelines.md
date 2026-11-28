@@ -184,7 +184,7 @@ Fluid sizes that grow with the viewport between a phone and a wide screen:
 - **Body:** line height 1.6, measure at most 40 rem (about 70 characters).
 - **Mono is for things you would copy or scan:** dates, numbers, identifiers, handles, addresses, code. Not for paragraphs.
 - **Sentence case everywhere.** No all-caps text, except acronyms.
-- Only the Latin subset is shipped (the site is in English).
+- Only the Latin subset is shipped. It covers Swedish (å, ä, ö, é) as well as English.
 
 ---
 
@@ -209,9 +209,10 @@ Fluid sizes that grow with the viewport between a phone and a wide screen:
 | **Link** | `green-text`, 1 px underline offset 0.18 em; 2 px underline on hover. |
 | **Card** | Surface background, 1 px rule border, 24 px padding, 6 px radius. Starts with a mono green index (01, 02…) when cards form a sequence. |
 | **Profile link** | Rule-bordered box: the service's mark, then its name (bold) over the handle (mono, muted). Green border on hover. |
-| **Test run** | The logo symbol enlarged in a surface box. When it scrolls into view, its cells start pending (`rule` grey) and resolve one by one into green and red, then the caption reads "10 tests, 5 passed, 5 failed". "Run again" replays it. (`src/components/TestRun.astro`) |
+| **Test run** | The logo symbol enlarged in a surface box. When it scrolls into view, its cells start pending (`rule` grey) and resolve one by one into green and red, then the caption reads "10 tests, 5 passed, 5 failed" ("10 tester, 5 godkända, 5 underkända"). "Run again" ("Kör igen") replays it. (`src/components/TestRun.astro`) |
 | **Note** | Surface background, 3 px rule border on the left, muted `--step--1` text. Used for the "archived article" notice. |
 | **Code block** | Surface background, rule border, mono at 0.9 em. No syntax colours (they would add a palette of their own and need inline styles). |
+| **Language switch** | The other language's name in its own language ("English" on Swedish pages, "Svenska" on English ones), muted `--step--1` text at the right end of the header, with `lang` and `hreflang` set. It stays visible on small screens when the section links are hidden. Never flags. Only on pages that exist in both languages. |
 | **Focus ring** | 2 px green outline, 3 px offset, on every interactive element. Never remove it. |
 
 **Icons** are used only on the profile links: monochrome marks for LinkedIn, GitHub and Crisp in `muted`, turning `ink` on hover (`src/components/ProfileIcon.astro`). They always sit next to the name in text, never alone. The GitHub mark comes from Simple Icons (CC0); the LinkedIn mark is a plain "in" tile, as LinkedIn's brand guidelines allow for linking to a profile; the Crisp wordmark is Crisp's own. No other icons: link text says where a link goes.
@@ -243,9 +244,10 @@ Almost none, and never for its own sake.
 Target: **WCAG 2.2 AA**.
 
 - Contrast is enforced by test (section 4).
-- Every page has one h1, a logical heading order, a "Skip to content" link and landmarks (header, nav, main, footer).
+- Every page has one h1, a logical heading order, a "Skip to content" link ("Hoppa till innehållet") and landmarks (header, nav, main, footer).
+- Every page sets `lang` on `<html>`, and on any passage in the other language (the English line on the 404 page).
 - The focus ring is always visible.
-- The logo symbol is decorative (`aria-hidden`); the header link is labelled "Better Code, home".
+- The logo symbol is decorative (`aria-hidden`); the header link is labelled "Better Code, startsidan" or "Better Code, home".
 - Images have alt text; decorative graphics have none.
 - Text can be zoomed to 200 % without horizontal scrolling at 320 px width.
 - Colour is never the only carrier of meaning (section 4).
@@ -269,7 +271,7 @@ The site is a calling card. It should load instantly and track no one.
 Better Code and Crisp are separate companies. Get the relationship right:
 
 - **Crisp AB** is a consulting company in Stockholm with **no employees and no managers**. It calls itself "a home for IT consultants". Every consultant runs their own company and invoices through Crisp. ([Crisp DNA](https://dna.crisp.se/docs/index.html) describes the model.)
-- **Max is a consultant at Crisp since 2011 and one of its co-owners.** Say "consultant at, and co-owner of, Crisp" or "I work with clients through Crisp".
+- **Max is a consultant at Crisp since 2011 and one of its co-owners.** Say "consultant at, and co-owner of, Crisp" or "I work with clients through Crisp". In Swedish: "konsult och delägare i Crisp", "jag tar uppdrag genom Crisp".
 - **Don't** call Crisp an employer, an agency or "just a network", and don't call Max a Crisp employee.
 - **Crisp is clear but secondary on this site.** It gets its own section and a link to Max's Crisp profile; the main call to action is still to contact Max directly.
 - Don't use Crisp's logo on Better Code material; link to crisp.se by name.

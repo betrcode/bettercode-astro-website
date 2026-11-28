@@ -1,6 +1,7 @@
 ---
 import Symbol from './Symbol.astro';
 import { activeLogo, logoVariants, matrixCells } from '../brand';
+import { ui, type Lang } from '../i18n';
 
 /**
  * The logo matrix as a tiny test run: the cells start out pending and resolve one by one into
@@ -8,19 +9,23 @@ import { activeLogo, logoVariants, matrixCells } from '../brand';
  * With reduced motion it never plays by itself, and the button plays a plain colour fade.
  * Without JavaScript the finished logo is shown and the button stays hidden.
  */
+interface Props {
+  lang: Lang;
+}
+const t = ui[Astro.props.lang].testRun;
 const cells = matrixCells(logoVariants[activeLogo]);
 const passed = cells.filter((c) => c.colour === 'green').length;
 const failed = cells.length - passed;
 ---
-<figure class="test-run" data-test-run>
+<figure class="test-run" data-test-run data-again-label={t.again}>
   <Symbol size="9rem" class="test-run-matrix" />
   <figcaption>
     <span class="summary mono" aria-live="polite">
-      <span class="running-label">Running {cells.length} tests…</span>
-      <span class="result-label">{cells.length} tests, <span class="pass">{passed} passed</span>, <span class="fail">{failed} failed</span></span>
+      <span class="running-label">{t.running(cells.length)}</span>
+      <span class="result-label">{t.result(cells.length)}, <span class="pass">{t.passed(passed)}</span>, <span class="fail">{t.failed(failed)}</span></span>
     </span>
-    <span class="explain">A <span class="pass">b</span> and a <span class="fail">c</span> in a matrix of passing and failing tests.</span>
-    <button type="button" class="again mono" hidden>▶ Run the tests</button>
+    <span class="explain">{t.explainBefore} <span class="pass">b</span> {t.explainMiddle} <span class="fail">c</span> {t.explainAfter}</span>
+    <button type="button" class="again mono" hidden>{t.run}</button>
   </figcaption>
 </figure>
 

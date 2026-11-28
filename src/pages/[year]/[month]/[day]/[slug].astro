@@ -16,7 +16,7 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 const published = article.data.date;
 ---
-<Base title={article.data.title} description={legacyExcerpt(article)} path={legacyPath(article)} ogType="article">
+<Base title={article.data.title} description={legacyExcerpt(article)} path={legacyPath(article)} ogType="article" lang="en">
   <meta slot="head" property="article:published_time" content={published.toISOString()} />
   <a class="nav-link" slot="nav" href="/archive/">Archive</a>
 
@@ -33,7 +33,7 @@ const published = article.data.date;
     </div>
     <footer class="article-footer measure">
       <a href="/archive/">← All articles in the archive</a>
-      <a href="/">Better Code today →</a>
+      <a href="/en/">Better Code today →</a>
     </footer>
   </article>
 </Base>
