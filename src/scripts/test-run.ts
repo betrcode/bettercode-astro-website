@@ -3,7 +3,6 @@
  * view (unless the visitor prefers reduced motion), and whenever the button is pressed.
  */
 const RUN_MS = 2600;
-const AGAIN_LABEL = '▶ Run again';
 const autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function run(figure: HTMLElement, button: HTMLButtonElement) {
@@ -14,7 +13,7 @@ function run(figure: HTMLElement, button: HTMLButtonElement) {
   figure.classList.add('is-running');
   window.setTimeout(() => {
     figure.classList.remove('is-running');
-    button.textContent = AGAIN_LABEL;
+    button.textContent = figure.dataset.againLabel ?? button.textContent;
     button.disabled = false;
   }, RUN_MS);
 }

@@ -1,12 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import { homePath } from '../i18n';
+
+// One 404 page serves every address, Swedish or English, so it says it in both.
 ---
-<Base title="Page not found" description="This page does not exist." path="/404.html">
+<Base title="Sidan finns inte" description="Den här sidan finns inte." path="/404.html" lang="sv">
   <section class="wrap missing">
     <p class="eyebrow">404</p>
-    <h1>This test failed.</h1>
-    <p class="lead measure">There is no page at this address. It may have moved when the site was rebuilt.</p>
-    <p><a class="button" href="/">Go to the front page</a></p>
+    <h1>Testet gick inte igenom.</h1>
+    <p class="lead measure">Det finns ingen sida på den här adressen. Den kan ha flyttats när webbplatsen byggdes om.</p>
+    <p><a class="button" href={homePath.sv}>Till startsidan</a></p>
+    <p class="in-english measure" lang="en">
+      This test failed: there is no page at this address. <a href={homePath.en}>Go to the English front page</a>
+    </p>
   </section>
 </Base>
 
@@ -16,5 +22,10 @@ import Base from '../layouts/Base.astro';
   }
   .missing .eyebrow::before {
     background: var(--red);
+  }
+  .in-english {
+    margin-top: var(--space-7);
+    color: var(--muted);
+    font-size: var(--step--1);
   }
 </style>

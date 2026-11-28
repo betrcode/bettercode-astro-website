@@ -1,16 +1,15 @@
 /** Facts about the company and the person, used across the site. Change them here only. */
+import type { Lang } from './i18n';
 
 export const company = {
   name: 'Better Code AB',
   orgNr: '556784-8295',
   founded: 2009,
   city: 'Stockholm',
-  country: 'Sweden',
 } as const;
 
 export const person = {
   name: 'Max Wenzin',
-  role: 'Software engineer and architect',
   /** Split so the address never appears whole in the HTML; src/scripts/email.ts joins it. */
   email: { user: 'max.wenzin', domain: 'bettercode.se' },
   /** First job after university (Skandia). The site shows years of experience rounded down to 5. */
@@ -21,8 +20,8 @@ export const person = {
 export const links = {
   linkedin: 'https://www.linkedin.com/in/maxwenzin/',
   github: 'https://github.com/betrcode',
-  crispProfile: 'https://www.crisp.se/en/consultants/max-wenzin',
-  crisp: 'https://www.crisp.se/en',
+  crispProfile: { sv: 'https://www.crisp.se/konsulter/max-wenzin', en: 'https://www.crisp.se/en/consultants/max-wenzin' },
+  crisp: { sv: 'https://www.crisp.se/', en: 'https://www.crisp.se/en' },
   crispDna: 'https://dna.crisp.se/docs/index.html',
 } as const;
 
@@ -33,8 +32,10 @@ export function experienceYears(today = new Date()): number {
 }
 
 export const siteTitle = 'Better Code';
-export const siteDescription =
-  'Better Code AB is the company of Max Wenzin, a software engineer and architect in Stockholm who builds business-critical systems and the teams behind them.';
+export const siteDescription: Record<Lang, string> = {
+  sv: 'Better Code AB är Max Wenzins företag. Max är systemutvecklare och arkitekt i Stockholm och bygger affärskritiska system och teamen bakom dem.',
+  en: 'Better Code AB is the company of Max Wenzin, a software engineer and architect in Stockholm who builds business-critical systems and the teams behind them.',
+};
 
 /**
  * Search engine switch. While false, every page has a noindex tag and robots.txt disallows

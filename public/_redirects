@@ -1,16 +1,18 @@
 # Rules run before assets are looked up. html_handling is "none" in wrangler.jsonc (to keep the
 # legacy .html URLs exact), so directory URLs are mapped to their index.html here.
 
-# Directory pages
+# Directory pages. Swedish is at the root, English under /en/.
 / /index.html 200
+/en/ /en/index.html 200
+/en /en/ 301
 /archive/ /archive/index.html 200
 /archive /archive/ 301
 
-# Pages of the old Jekyll site that now live on the front page
-/about/ /#company 301
-/about /#company 301
-/contact/ /#contact 301
-/contact /#contact 301
+# Pages of the old (English) Jekyll site that now live on the English front page
+/about/ /en/#company 301
+/about /en/#company 301
+/contact/ /en/#contact 301
+/contact /en/#contact 301
 
 # The old site (GitHub Pages) also answered legacy articles without .html
 /2009/10/13/the-joel-test /2009/10/13/the-joel-test.html 301

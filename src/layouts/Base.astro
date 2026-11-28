@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { company, searchIndexing, siteTitle } from '../site';
 import { palette } from '../brand';
+import { fallbackLang, homePath, ogLocale, otherLang, ui, type Lang } from '../i18n';
 
 interface Props {
   /** The page's own title; the site name is added unless this is the front page. */
@@ -13,22 +14,37 @@ interface Props {
   /** "website" for the front page, "article" for articles. */
   ogType?: 'website' | 'article';
   isHome?: boolean;
+  lang: Lang;
+  /** Path of the same page in the other language, when there is one. */
+  translation?: string;
 }
 
-const { title, description, path, ogType = 'website', isHome = false } = Astro.props;
+const { title, description, path, ogType = 'website', isHome = false, lang, translation } = Astro.props;
+const t = ui[lang];
+const other = otherLang(lang);
+const absolute = (p: string) => new URL(p, Astro.site).href;
+// Every language version lists all of them, itself included; x-default is for everyone else.
+const alternates = translation
+  ? [
+      { hreflang: lang, href: absolute(path) },
+      { hreflang: other, href: absolute(translation) },
+      { hreflang: 'x-default', href: absolute(lang === fallbackLang ? path : translation) },
+    ]
+  : [];
 const fullTitle = isHome ? title : `${title} | ${siteTitle}`;
-const canonical = new URL(path, Astro.site).href;
-const ogImage = new URL('/og.png', Astro.site).href;
+const canonical = absolute(path);
+const ogImage = absolute('/og.png');
 const year = new Date().getFullYear();
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {!searchIndexing && <meta name="robots" content="noindex" />}
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -38,9 +54,10 @@ const year = new Date().getFullYear();
     <meta name="theme-color" content={palette.light.paper} media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content={palette.dark.paper} media="(prefers-color-scheme: dark)" />
     <link rel="stylesheet" href="/tokens.css" />
-    <link rel="alternate" type="application/rss+xml" title={`${siteTitle} archive`} href="/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title={t.feedTitle} href="/feed.xml" />
 
     <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={ogLocale[lang]} />
     <meta property="og:site_name" content={siteTitle} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -52,13 +69,16 @@ const year = new Date().getFullYear();
     <slot name="head" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label="Better Code, home">
+        <a class="brand" href={homePath[lang]} aria-label={t.homeLabel}>
           <Logo />
         </a>
-        <slot name="nav" />
+        <div class="header-end">
+          <slot name="nav" />
+          {translation && <a class="lang-switch" href={translation} hreflang={other} lang={other}>{ui[other].langName}</a>}
+        </div>
       </div>
     </header>
 
@@ -71,9 +91,9 @@ const year = new Date().getFullYear();
         <p>
           <strong>{company.name}</strong>
           <span class="sep" aria-hidden="true">·</span>
-          <span class="mono">Org. nr {company.orgNr}</span>
+          <span class="mono">{t.orgNr} {company.orgNr}</span>
           <span class="sep" aria-hidden="true">·</span>
-          {company.city}, {company.country}
+          {company.city}, {t.country}
         </p>
         <p class="muted">© {company.founded}–{year} {company.name}</p>
       </div>
@@ -91,6 +111,19 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     gap: var(--space-5);
     flex-wrap: wrap;
+  }
+  .header-end {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+  .lang-switch {
+    font-size: var(--step--1);
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .lang-switch:hover {
+    color: var(--ink);
   }
   .brand {
     font-size: var(--step-1);

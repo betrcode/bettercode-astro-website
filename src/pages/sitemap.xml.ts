@@ -1,11 +1,12 @@
 import type { APIRoute } from 'astro';
 import { legacyArticles, legacyPath } from '../lib/legacy';
+import { homePath, langs } from '../i18n';
 
-/** The front page, the archive index and every legacy article. */
+/** Both front pages, the archive index and every legacy article. */
 export const GET: APIRoute = async ({ site }) => {
   const articles = await legacyArticles();
   const entries = [
-    { path: '/' },
+    ...langs.map((lang) => ({ path: homePath[lang] })),
     { path: '/archive/' },
     ...articles.map((a) => ({ path: legacyPath(a), lastmod: a.data.date.toISOString().slice(0, 10) })),
   ];
