@@ -12,8 +12,6 @@ export const person = {
   name: 'Max Wenzin',
   /** Split so the address never appears whole in the HTML; src/scripts/email.ts joins it. */
   email: { user: 'max.wenzin', domain: 'bettercode.se' },
-  /** First job after university (Skandia). The site shows years of experience rounded down to 5. */
-  careerStart: 2001,
   crispSince: 2011,
 } as const;
 
@@ -24,12 +22,6 @@ export const links = {
   crisp: { sv: 'https://www.crisp.se/', en: 'https://www.crisp.se/en' },
   crispDna: 'https://dna.crisp.se/docs/index.html',
 } as const;
-
-/** "20" until 2027, then "25" until 2032: full years since careerStart, rounded down to a multiple of 5. */
-export function experienceYears(today = new Date()): number {
-  const fullYears = today.getUTCFullYear() - person.careerStart - 1;
-  return Math.floor(fullYears / 5) * 5;
-}
 
 export const siteTitle = 'Better Code';
 export const siteDescription: Record<Lang, string> = {
