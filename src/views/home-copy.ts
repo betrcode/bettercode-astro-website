@@ -1,5 +1,5 @@
 import type { Lang } from '../i18n';
-import { company, experienceYears, links, person } from '../site';
+import { company, links, person } from '../site';
 
 /**
  * The front page in both languages. The two versions say the same thing, each written as if in
@@ -14,7 +14,7 @@ const sv: HomeCopy = {
   hero: {
     eyebrow: `${company.name} · ${company.city} · sedan ${company.founded}`,
     title: 'Bättre kod och teamen som skriver den',
-    lead: `Jag heter ${person.name} och har byggt affärskritiska system i mer än ${experienceYears()} år, som systemutvecklare och arkitekt. Better Code är mitt företag.`,
+    lead: `Jag heter ${person.name} och har byggt affärskritiska system i mer än 20 år, som systemutvecklare och arkitekt. Better Code är mitt företag.`,
     contact: 'Hör av dig',
     cv: 'Läs mitt CV hos Crisp',
   },
@@ -68,7 +68,7 @@ const en = {
   hero: {
     eyebrow: `${company.name} · ${company.city} · since ${company.founded}`,
     title: 'Better code, and the teams that write it',
-    lead: `I'm ${person.name}, a software engineer and architect with more than ${experienceYears()} years of building business-critical systems. Better Code is my company.`,
+    lead: `I'm ${person.name}, a software engineer and architect with more than 20 years of building business-critical systems. Better Code is my company.`,
     contact: 'Get in touch',
     cv: 'Read my CV at Crisp',
   },

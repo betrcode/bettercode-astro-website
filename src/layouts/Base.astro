@@ -34,7 +34,6 @@ const alternates = translation
 const fullTitle = isHome ? title : `${title} | ${siteTitle}`;
 const canonical = absolute(path);
 const ogImage = absolute('/og.png');
-const year = new Date().getFullYear();
 ---
 <!doctype html>
 <html lang={lang}>
@@ -95,7 +94,6 @@ const year = new Date().getFullYear();
           <span class="sep" aria-hidden="true">·</span>
           {company.city}, {t.country}
         </p>
-        <p class="muted">© {company.founded}–{year} {company.name}</p>
       </div>
     </footer>
   </body>
