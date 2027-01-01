@@ -25,8 +25,8 @@ export const links = {
 
 export const siteTitle = 'Better Code';
 export const siteDescription: Record<Lang, string> = {
-  sv: 'Better Code AB är Max Wenzins företag. Max är systemutvecklare och arkitekt i Stockholm och bygger affärskritiska system och teamen bakom dem.',
-  en: 'Better Code AB is the company of Max Wenzin, a software engineer and architect in Stockholm who builds business-critical systems and the teams behind them.',
+  sv: 'Better Code AB är Max Wenzins konsultbolag i Stockholm. Max är systemutvecklare och arkitekt och har byggt affärskritiska system i mer än 20 år.',
+  en: "Better Code AB is Max Wenzin's consulting company in Stockholm. Max is a software engineer and architect who has been building business-critical systems for more than 20 years.",
 };
 
 /**

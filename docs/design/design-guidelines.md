@@ -31,7 +31,7 @@ Contents:
 
 **What Better Code is.** Better Code AB is Max Wenzin's own consulting company, founded in 2009 in Stockholm. Through it Max works as a hands-on software engineer, architect and team builder. Most client work runs through Crisp, where Max is a consultant and co-owner (section 12).
 
-**The name is the promise:** code that is clear, tested and cheap to change, written by teams that enjoy working on it.
+**No slogan.** The site says what Max does ("Software engineer and architect") and doesn't explain or interpret the company name.
 
 **Personality: engineer's craft.** The brand should feel like the work of a senior developer who cares about details: calm, precise, quietly technical. It should not feel like an agency, a startup or a hacker terminal.
 

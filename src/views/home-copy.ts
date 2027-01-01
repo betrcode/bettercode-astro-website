@@ -13,51 +13,50 @@ const sv: HomeCopy = {
   nav: { label: 'Avsnitt', work: 'Arbete', company: 'Företaget', crisp: 'Crisp', contact: 'Kontakt' },
   hero: {
     eyebrow: `${company.name} · ${company.city} · sedan ${company.founded}`,
-    title: 'Bättre kod och teamen som skriver den',
-    lead: `Jag heter ${person.name} och har byggt affärskritiska system i mer än 20 år, som systemutvecklare och arkitekt. Better Code är mitt företag.`,
+    title: 'Systemutvecklare och arkitekt',
+    lead: `Jag heter ${person.name} och har byggt affärskritiska system i mer än 20 år. Better Code är mitt företag.`,
     contact: 'Hör av dig',
     cv: 'Läs mitt CV hos Crisp',
   },
   work: {
     eyebrow: 'Vad jag gör',
-    title: 'Från koden upp till teamet',
+    title: 'Allt mellan kod och team',
     items: [
       {
         title: 'Systemutveckling',
-        text: 'Det mesta jag bygger i dag är TypeScript, med Java och Kotlin på serversidan: händelsedrivna system på AWS, Kafka, gRPC och den databas som problemet kräver. Jag skriver sällan koden för hand längre, men jag läser den fortfarande och står för den.',
+        text: 'Jag bygger mest i Java och TypeScript men har erfarenhet av många språk. Ofta är det händelsedrivna system på AWS, med Kafka, gRPC och den databas som passar. Numera skriver AI-agenter det mesta av koden åt mig, men jag läser den och ansvarar för den.',
       },
       {
         title: 'AI i systemutveckling',
-        text: 'AI-agenter som skriver kod förändrar hur en arbetsdag ser ut för en utvecklare. Jag använder dem varje dag och hjälper team att reda ut var de lönar sig, var de inte gör det och hur man håller kvaliteten uppe när det mesta av koden inte längre skrivs av en människa.',
+        text: 'Jag använder AI-agenter varje dag och hjälper team att ta reda på när de lönar sig och när man ska låta bli. Jag är också intresserad av hur en hel utvecklingsorganisation kan jobba effektivt med AI. Det dyker upp nya flaskhalsar, men de klassiska problemen finns kvar, som långsam CI/CD, dåliga tester och att teamen har kommit olika långt.',
       },
       {
         title: 'Arkitektur',
-        text: 'Affärskritiska system med många transaktioner, ofta SaaS. Jag designar frikopplade, händelsedrivna system där affärslogiken hålls åtskild från ramverk och infrastruktur, och jag väljer moderna verktyg när de gör nytta. Ett system som byggs så är lätt att ändra, och en release blir ingen stor sak.',
+        text: 'Jag jobbar ofta med affärskritiska system som har många transaktioner, till exempel SaaS-tjänster. Jag håller affärslogiken skild från ramverk och infrastruktur och låter systemets delar prata med varandra genom händelser. Då går det att ändra en del utan att röra resten, och det blir enklare att släppa nya versioner.',
       },
       {
-        title: 'Att bygga team',
-        text: 'Jag har varit teamledare, utvecklingschef, produktägare och Scrum Master. Det jag tycker allra mest om är att bygga utvecklingsteam som tar eget ansvar för det de bygger.',
+        title: 'Team',
+        text: 'Jag har varit teamledare, utvecklingschef, produktägare och Scrum Master. Roligast är att bygga upp ett utvecklingsteam som tar eget ansvar för det de gör.',
       },
     ],
   },
   company: {
     eyebrow: 'Företaget',
     paragraphs: [
-      `Better Code är mitt eget konsultbolag, grundat ${company.founded} och med säte i ${company.city}. Det är genom bolaget jag tar mina uppdrag, som utvecklare, som arkitekt eller för att bygga upp team.`,
-      'Namnet säger vad jag bryr mig om: kod som nästa person kan läsa och tryggt ändra.',
+      `Better Code är mitt konsultbolag. Det har funnits sedan ${company.founded} och har sitt säte i ${company.city}. Jag tar mina uppdrag genom bolaget, för det mesta via Crisp.`,
     ],
   },
   crisp: {
     title: 'Konsult och delägare i Crisp',
     html: [
-      `Sedan ${person.crispSince} tar jag uppdrag genom ${link(links.crisp.sv, 'Crisp')} i Stockholm, där jag också är en av ägarna. Crisp är ett ganska annorlunda konsultbolag: ett hem för oberoende IT-konsulter, utan anställda och utan chefer. Varje konsult driver sitt eget bolag och väljer sina egna uppdrag.`,
-      `Hela modellen finns som öppen källkod i ${link(links.crispDna, 'Crisp DNA')} (på engelska). Min konsultprofil och mitt CV finns på ${link(links.crispProfile.sv, 'crisp.se')}.`,
+      `Sedan ${person.crispSince} tar jag uppdrag genom ${link(links.crisp.sv, 'Crisp')} i Stockholm, där jag också är en av ägarna. Crisp är ett konsultbolag utan anställda och utan chefer. Alla konsulter har egna bolag och väljer själva sina uppdrag.`,
+      `Hur det fungerar kan du läsa i ${link(links.crispDna, 'Crisp DNA')} (på engelska), som är öppen källkod. Min konsultprofil och mitt CV finns på ${link(links.crispProfile.sv, 'crisp.se')}.`,
     ],
   },
   contact: {
     eyebrow: 'Kontakt',
     title: 'Hör av dig',
-    lead: 'Snabbast når du mig via e-post.',
+    lead: 'Enklast är att mejla mig.',
     crispHandle: 'Profil och CV',
   },
 };
@@ -67,51 +66,50 @@ const en = {
   nav: { label: 'Sections', work: 'Work', company: 'Company', crisp: 'Crisp', contact: 'Contact' },
   hero: {
     eyebrow: `${company.name} · ${company.city} · since ${company.founded}`,
-    title: 'Better code, and the teams that write it',
-    lead: `I'm ${person.name}, a software engineer and architect with more than 20 years of building business-critical systems. Better Code is my company.`,
+    title: 'Software engineer and architect',
+    lead: `I'm ${person.name}, and I've been building business-critical systems for more than 20 years. Better Code is my company.`,
     contact: 'Get in touch',
     cv: 'Read my CV at Crisp',
   },
   work: {
     eyebrow: 'What I do',
-    title: 'From the code up to the team',
+    title: 'Everything from code to teams',
     items: [
       {
-        title: 'Hands-on engineering',
-        text: 'Most of what I build these days is TypeScript, with Java and Kotlin on the backend: event-driven systems on AWS, Kafka, gRPC and whichever database the problem calls for. I rarely type the code by hand any more, but I still read it and answer for it.',
+        title: 'Software engineering',
+        text: "I mostly build in Java and TypeScript, but I have experience with many languages. It's often event-driven systems on AWS, with Kafka, gRPC and whichever database fits. AI agents write most of the code for me now, but I read it and I answer for it.",
       },
       {
         title: 'AI in software engineering',
-        text: "AI coding agents are changing what a working day looks like for a software engineer. I use them every day and help teams work out where they pay off, where they don't, and how to keep quality up when most of the code is no longer typed by a person.",
+        text: "I use AI coding agents every day, and I help teams find out when they pay off and when to leave them alone. I'm also interested in how a whole engineering organisation can work effectively with AI. New bottlenecks turn up, but the classic problems are still there, like slow CI/CD, poor tests and some teams being further along than others.",
       },
       {
         title: 'Architecture',
-        text: 'Business-critical, transaction-heavy systems, often SaaS. I design decoupled, event-driven systems that keep the business logic apart from frameworks and infrastructure, and I pick modern tools when they earn their place. Built that way, a system stays easy to change and a release is a non-event.',
+        text: 'I often work on business-critical systems with a lot of transactions, such as SaaS products. I keep the business logic separate from frameworks and infrastructure, and let the parts of the system talk to each other through events. That way you can change one part without touching the rest, and new versions are easier to release.',
       },
       {
-        title: 'Building teams',
-        text: "I've been team lead, development manager, product owner and Scrum Master. What I enjoy most is building engineering teams that take real ownership of what they make.",
+        title: 'Teams',
+        text: "I've been team lead, development manager, product owner and Scrum Master. What I enjoy most is building up a development team that takes responsibility for its own work.",
       },
     ],
   },
   company: {
     eyebrow: 'The company',
     paragraphs: [
-      `Better Code is my own consulting company, founded in ${company.founded} and based in ${company.city}. It's how I work with clients, as an engineer, architect and team builder.`,
-      'The name says what I care about: code that the next person can read and safely change.',
+      `Better Code is my consulting company. It has been around since ${company.founded} and is based in ${company.city}. I take on client work through it, mostly via Crisp.`,
     ],
   },
   crisp: {
     title: 'Consultant and <span class="nowrap">co-owner</span> at Crisp',
     html: [
-      `Since ${person.crispSince} I have worked with clients through ${link(links.crisp.en, 'Crisp')} in Stockholm, where I am also one of the owners. Crisp is a rather different consulting company: a home for independent IT consultants, with no employees and no managers. Every consultant runs their own company and chooses their own assignments.`,
-      `The whole model is open source as ${link(links.crispDna, 'Crisp DNA')}. My consultant profile and CV are on ${link(links.crispProfile.en, 'crisp.se')}.`,
+      `Since ${person.crispSince} I have worked with clients through ${link(links.crisp.en, 'Crisp')} in Stockholm, where I am also one of the owners. Crisp is a consulting company with no employees and no managers. All the consultants have their own companies and choose their own assignments.`,
+      `You can read how it works in ${link(links.crispDna, 'Crisp DNA')}, which is open source. My consultant profile and CV are on ${link(links.crispProfile.en, 'crisp.se')}.`,
     ],
   },
   contact: {
     eyebrow: 'Contact',
     title: 'Get in touch',
-    lead: 'Email is the quickest way to reach me.',
+    lead: 'The easiest way is to email me.',
     crispHandle: 'Profile and CV',
   },
 };
